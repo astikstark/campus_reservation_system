@@ -8,7 +8,7 @@ from src.exceptions import ReservationSystemError
 
 
 class CampusReservationApp:
-    """CLI Driver Application orchestrating user interactions and workflows."""
+    """CLI menu and handlers for the reservation system."""
 
     def __init__(self):
         self.db = DatabaseManager()
