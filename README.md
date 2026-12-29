@@ -4,58 +4,63 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Build Status](https://img.shields.io/badge/tests-passing-brightgreen.svg)]()
 
-> A robust, modular campus resource scheduling and conflict-prevention system developed for the **VITyarthi Academic Project Framework**.
+A CLI-based campus resource reservation and conflict-checking system written in Python with SQLite, built for the VITyarthi Academic Project Framework.
 
----
+## Overview
 
-##  Executive Overview
-The **Smart Campus Resource & Study Space Reservation System** provides an automated, reliable platform for students and campus administrators to reserve study spaces, lab benches, and seminar equipment. Built with a focus on clean modular software engineering, the application guarantees ACID transaction safety and deterministic overlap checking to prevent double-booking conflicts.
+Students and administrators can register, log in, and book study spaces, lab benches, and seminar equipment. Bookings run inside SQLite transactions with overlap checks to prevent double-booking.
 
----
+## Features
 
-##  Key Features
--  **Secure Role-Based Authentication**: PBKDF2-HMAC-SHA256 password hashing with unique salts for Students and Administrators.
--  **Real-Time Booking Engine**: Instant temporal conflict detection enforcing business constraints (e.g., max 4-hour slot limits, min 15-minute lead times).
--  **Operational Analytics**: Comprehensive facility utilization reporting and top-booked resource metrics.
--  **CSV Audit Exporter**: One-click generation of complete reservation history reports for administrative review.
--  **Automated Unit Test Suite**: Comprehensive testing coverage using Python's standard `unittest` framework.
+- **Authentication**: Role-based login (`student` / `admin`) using salted PBKDF2-HMAC-SHA256 password hashes.
+- **Booking & Conflict Checks**: Enforces overlap checks, max 4-hour duration limits, and 15-minute minimum advance lead time.
+- **Usage Stats**: Reports active user/resource counts, booking totals, and the most-booked resource.
+- **CSV Export**: Exports reservation records to `data/reservation_audit_report.csv`.
+- **Unit Tests**: `unittest` suite using temporary SQLite databases.
 
----
+## Tech Stack
 
-##  Technology Stack
 - **Language**: Python 3.12
-- **Database**: SQLite3 with Foreign Keys & Transactional WAL mode
-- **Security**: Cryptographic standard library `hashlib` (PBKDF2 SHA-256)
-- **Testing**: `unittest` framework with temporary database isolation
-- **Data Format**: CSV, ISO-8601 Timestamps
+- **Database**: SQLite3 (with foreign keys and WAL mode)
+- **Password Hashing**: `hashlib` (PBKDF2-SHA256)
+- **Testing**: `unittest`
+- **Formats**: CSV, ISO-8601 timestamps
 
----
+## Running & Testing
 
-##  Repository Directory Layout
-```text
-campus_reservation_system/
-├── data/                       
-│   └── campus_resource.db
-├── logs/                       
-│   └── app.log
-├── src/                        
-│   ├── __init__.py
-│   ├── analytics.py            
-│   ├── auth.py                 
-│   ├── booking_engine.py       
-│   ├── config.py               
-│   ├── database.py             
-│   ├── exceptions.py           
-│   └── models.py               
-├── tests/                      
-│   ├── test_booking.py         
-│   └── test_runner.py          
-├── main.py                     
-├── README.md                   
-└── statement.md                
+Run the CLI app:
+```bash
+python main.py
 ```
 
-### Sample Test Output:
+Run the test suite:
+```bash
+python -m unittest discover -s tests
+```
+
+## Project Layout
+
+```text
+campus_reservation_system/
+├── logs/
+│   └── app.log
+├── src/
+│   ├── analytics.py
+│   ├── auth.py
+│   ├── booking_engine.py
+│   ├── config.py
+│   ├── database.py
+│   ├── exceptions.py
+│   └── models.py
+├── tests/
+│   ├── test_booking.py
+│   └── test_runner.py
+├── main.py
+├── README.md
+└── statement.md
+```
+
+### Sample Test Output
 ```text
 ....
 ----------------------------------------------------------------------

@@ -8,7 +8,7 @@ logger = logging.getLogger("AnalyticsModule")
 
 
 class AnalyticsService:
-    """Provides system operational metrics, facility usage analytics, and CSV export capabilities."""
+    """Calculates usage metrics and exports reservation logs to CSV."""
 
     def __init__(self, db_manager: DatabaseManager):
         self.db = db_manager
